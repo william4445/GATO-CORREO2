@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Jhanely</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --night-blue: #0a0e1a;
+            --deep-indigo: #151b2e;
+            --gold-dust: #c5a059;
+            --silver-moon: #e1e3e8;
+            --nebula-purple: #2a1f3d;
+            --text-light: #f0f2f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--night-blue);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* === FONDO COSMICO === */
+        .cosmos-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(42, 31, 61, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(197, 160, 89, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, var(--night-blue) 0%, #05070d 100%);
+        }
+
+        .particles-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--silver-moon);
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-dust), transparent);
+            opacity: 0;
+            transform: rotate(-45deg);
+            animation: shoot 8s ease-in-out infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(-100px) translateY(0) rotate(-45deg); opacity: 0; }
+            5% { opacity: 1; }
+            15% { transform: translateX(400px) translateY(250px) rotate(-45deg); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        .cosmic-dust {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-dust);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatDust 15s linear infinite;
+            box-shadow: 0 0 6px var(--gold-dust);
+        }
+
+        @keyframes floatDust {
+            0% { transform: translateY(110vh) translateX(0) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1); opacity: 0; }
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.3;
+            animation: nebulaPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebulaPulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.2; }
+            100% { transform: scale(1.2) translate(20px, -20px); opacity: 0.4; }
+        }
+
+        /* === CAPAS DE CONTENIDO === */
+        .layer {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 20px;
+            text-align: center;
+            transition: opacity 1.5s ease, transform 1s ease;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* === INTRO === */
+        #intro {
+            z-index: 100;
+            background: radial-gradient(circle at center, rgba(10, 14, 26, 0.9) 0%, rgba(5, 7, 13, 1) 100%);
+        }
+
+        #intro.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .star-icon {
+            width: clamp(50px, 15vw, 70px);
+            height: clamp(50px, 15vw, 70px);
+            margin-bottom: 5vh;
+            position: relative;
+        }
+
+        .star-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--gold-dust);
+            filter: drop-shadow(0 0 20px rgba(197, 160, 89, 0.6));
+            animation: rotateStar 8s linear infinite;
+        }
+
+        @keyframes rotateStar {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .intro-name {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(3rem, 12vw, 7rem);
+            color: var(--silver-moon);
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            margin-bottom: 1vh;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.3s forwards;
+            line-height: 1.2;
+        }
+
+        .intro-line {
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dust), transparent);
+            margin: 2vh auto;
+            animation: expandLine 1s ease-out 0.8s forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 120px; }
+        }
+
+        .intro-sub {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+            color: var(--gold-dust);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 6vh;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1.2s forwards;
+            padding: 0 10px;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .btn-cosmic {
+            background: transparent;
+            border: 1px solid var(--gold-dust);
+            color: var(--gold-dust);
+            padding: clamp(14px, 4vw, 18px) clamp(40px, 10vw, 55px);
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 1.6s forwards;
+            white-space: nowrap;
+        }
+
+        .btn-cosmic::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(197, 160, 89, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn-cosmic:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-cosmic:hover {
+            color: var(--silver-moon);
+            border-color: var(--silver-moon);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        /* === ESCENA PRINCIPAL === */
+        #stage {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #stage.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .text-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            padding: 0 5vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .side-decor {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 0;
+            background: linear-gradient(to bottom, transparent, var(--gold-dust), transparent);
+            transition: height 1s ease;
+        }
+
+        .side-decor.left { left: 2vw; }
+        .side-decor.right { right: 2vw; }
+
+        #stage.active .side-decor {
+            height: 30vh;
+        }
+
+        .lyrics-text {
+            font-size: clamp(1.2rem, 5vw, 2.2rem);
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .lyrics-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .lyrics-text.fade-out {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .t-gold { color: var(--gold-dust); text-shadow: 0 0 25px rgba(197, 160, 89, 0.4); }
+        .t-silver { color: var(--silver-moon); text-shadow: 0 0 15px rgba(255, 255, 255, 0.2); }
+        .t-light { color: #f0f2f5; }
+        .t-purple { color: #a89cc8; text-shadow: 0 0 20px rgba(168, 156, 200, 0.4); }
+        .t-blue { color: #8eb8e5; text-shadow: 0 0 20px rgba(142, 184, 229, 0.4); }
+
+        /* === FINAL === */
+        #final {
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+            background: radial-gradient(circle at center, rgba(21, 27, 46, 0.95) 0%, var(--night-blue) 100%);
+        }
+
+        #final.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .final-constellation {
+            display: flex;
+            gap: clamp(15px, 4vw, 30px);
+            margin-bottom: 4vh;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease;
+        }
+
+        #final.active .final-constellation {
+            opacity: 1;
+            transform: scale(1);
+            transition-delay: 0.3s;
+        }
+
+        .constellation-star {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: var(--gold-dust);
+            animation: pulseConstellation 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px var(--gold-dust));
+        }
+
+        @keyframes pulseConstellation {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .final-letter {
+            background: rgba(21, 27, 46, 0.6);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: clamp(30px, 8vw, 50px) clamp(25px, 6vw, 40px);
+            max-width: 90vw;
+            width: 500px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #final.active .final-letter {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.6s;
+        }
+
+        .final-letter::before,
+        .final-letter::after {
+            content: '';
+            position: absolute;
+            width: clamp(15px, 4vw, 20px);
+            height: clamp(15px, 4vw, 20px);
+            border-color: var(--gold-dust);
+            border-style: solid;
+            opacity: 0.6;
+        }
+
+        .final-letter::before {
+            top: 10px;
+            left: 10px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .final-letter::after {
+            bottom: 10px;
+            right: 10px;
+            border-width: 0 1px 1px 0;
+        }
+
+        .final-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--gold-dust);
+            margin-bottom: 2vh;
+            line-height: 1.3;
+        }
+
+        .final-question {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: var(--silver-moon);
+            margin-bottom: 3vh;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .final-wait {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            color: var(--gold-dust);
+            letter-spacing: 0.2em;
+            margin-bottom: 3vh;
+            padding-bottom: 2vh;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .signature-container {
+            margin-top: 1vh;
+        }
+
+        .signature-label {
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: rgba(240, 242, 245, 0.6);
+            margin-bottom: 5px;
+        }
+
+        .signature-name {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(2rem, 7vw, 2.8rem);
+            color: var(--silver-moon);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            .side-decor { display: none; }
+            .text-container { padding: 0 8vw; }
+            .lyrics-text { line-height: 1.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="amor.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Fondo Cosmico -->
+    <div class="cosmos-bg"></div>
+    <div class="particles-layer" id="stars"></div>
+    <div class="particles-layer" id="dust"></div>
+    <div class="particles-layer" id="nebulas"></div>
+    <div class="particles-layer" id="shootingStars"></div>
+
+    <!-- Intro -->
+    <div class="layer" id="intro">
+        <div class="star-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2L14.09 8.26L21 9.27L16 14.14L17.18 21.02L12 17.77L6.82 21.02L8 14.14L3 9.27L9.91 8.26L12 2Z"/>
+            </svg>
+        </div>
+        <h1 class="intro-name">Jhanely</h1>
+        <div class="intro-line"></div>
+        <p class="intro-sub">Bajo el mismo cielo</p>
+        <button class="btn-cosmic" id="startBtn">DESCUBRIR</button>
+    </div>
+
+    <!-- Escena Principal -->
+    <div class="layer" id="stage">
+        <div class="text-container">
+            <div class="side-decor left"></div>
+            <div class="side-decor right"></div>
+            <div class="lyrics-text" id="lyricsDisplay"></div>
+        </div>
+    </div>
+
+    <!-- Final -->
+    <div class="layer" id="final">
+        <div class="final-constellation">
+            <span class="constellation-star" style="animation-delay: 0s;">✦</span>
+            <span class="constellation-star" style="animation-delay: 0.4s;">✧</span>
+            <span class="constellation-star" style="animation-delay: 0.8s;">✦</span>
+        </div>
+        <div class="final-letter">
+            <h2 class="final-title">Me gustaría descubrirlo contigo</h2>
+            <p class="final-question">¿Me darías la oportunidad de seguir conociéndote?</p>
+            <p class="final-wait">ESPERO TU RESPUESTA</p>
+            <div class="signature-container">
+                <p class="signature-label">Con sinceridad,</p>
+                <p class="signature-name">William</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === ESCENAS DEL MENSAJE ===
+        const scenes = [
+            { text: "A veces me pongo a pensar en lo curioso que puede ser el destino...", color: "t-silver", delay: 3800 },
+            { text: "Entre tantos lugares y tantas personas...", color: "t-light", delay: 3200 },
+            { text: "Terminé coincidiendo contigo", color: "t-gold", delay: 3200 },
+            { text: "Aunque estemos tan lejos", color: "t-silver", delay: 3000 },
+            { text: "Tú en Bolivia y yo en Guatemala", color: "t-purple", delay: 3500 },
+            { text: "Y aun así siento una conexión bonita cada vez que hablamos", color: "t-gold", delay: 3800 },
+            { text: "Quizás nunca nos hemos visto en persona...", color: "t-silver", delay: 3200 },
+            { text: "Pero sinceramente me gusta mucho la manera en la que eres", color: "t-light", delay: 3800 },
+            { text: "Me gusta cómo escribes", color: "t-blue", delay: 2800 },
+            { text: "Porque transmites calma y sinceridad", color: "t-gold", delay: 3200 },
+            { text: "Me gusta escucharte, incluso en las pequeñas cosas", color: "t-silver", delay: 3500 },
+            { text: "Porque tienes una forma muy bonita de expresarte", color: "t-light", delay: 3500 },
+            { text: "Y poco a poco, sin darme cuenta...", color: "t-purple", delay: 3000 },
+            { text: "Empecé a sentir algo especial por ti", color: "t-gold", delay: 3800 },
+            { text: "No sé exactamente cómo explicarlo...", color: "t-silver", delay: 3000 },
+            { text: "Pero hay personas que simplemente se sienten diferentes", color: "t-light", delay: 3800 },
+            { text: "Y tú eres una de ellas", color: "t-gold", delay: 3200 },
+            { text: "Me gusta tu carisma", color: "t-blue", delay: 2800 },
+            { text: "Tu forma de hablar", color: "t-silver", delay: 2800 },
+            { text: "La manera en que ves las cosas", color: "t-light", delay: 3000 },
+            { text: "Siento que contigo las conversaciones fluyen natural", color: "t-purple", delay: 3500 },
+            { text: "Como si el tiempo pasara más rápido cuando apareces", color: "t-gold", delay: 3800 },
+            { text: "No quiero apresurar nada ni hacerte sentir incómoda", color: "t-silver", delay: 3500 },
+            { text: "Solo quería ser sincero contigo", color: "t-light", delay: 3200 },
+            { text: "Me gustaría conocerte más", color: "t-gold", delay: 3000 },
+            { text: "Conocer tus sueños, tus gustos", color: "t-silver", delay: 3000 },
+            { text: "Las cosas que te hacen feliz", color: "t-light", delay: 3000 },
+            { text: "Incluso esos pequeños detalles que casi nadie nota", color: "t-purple", delay: 3500 },
+            { text: "Aunque la distancia exista...", color: "t-silver", delay: 3000 },
+            { text: "Cuando alguien vale la pena, uno intenta descubrir qué puede pasar", color: "t-gold", delay: 4000 },
+            { text: "Yo no prometo perfección", color: "t-light", delay: 3000 },
+            { text: "Pero sí sinceridad", color: "t-gold", delay: 2800 },
+            { text: "Porque cuando alguien me importa, doy lo mejor de mí", color: "t-silver", delay: 3800 },
+            { text: "Y contigo siento esas ganas de estar", color: "t-blue", delay: 3200 },
+            { text: "De escuchar, de compartir momentos aunque sea desde lejos", color: "t-gold", delay: 3800 },
+            { text: "Tal vez esto te tome por sorpresa...", color: "t-silver", delay: 3200 },
+            { text: "Pero preferí decirlo de una forma tranquila y honesta", color: "t-light", delay: 3800 },
+            { text: "Porque a veces las conexiones más bonitas empiezan así...", color: "t-purple", delay: 3800 },
+            { text: "Sin presión, sin prisa y de manera inesperada", color: "t-gold", delay: 3800 },
+            { text: "Sinceramente creo que tienes algo muy especial...", color: "t-silver", delay: 3800 }
+        ];
+
+        // === ELEMENTOS DOM ===
+        const intro = document.getElementById('intro');
+        const stage = document.getElementById('stage');
+        const lyrics = document.getElementById('lyricsDisplay');
+        const final = document.getElementById('final');
+        const startBtn = document.getElementById('startBtn');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // === GENERAR FONDOS ===
+        function createStars() {
+            const container = document.getElementById('stars');
+            const area = window.innerWidth * window.innerHeight;
+            const count = Math.min(Math.floor(area / 8000), 150);
+            
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function createDust() {
+            const container = document.getElementById('dust');
+            for (let i = 0; i < 25; i++) {
+                const dust = document.createElement('div');
+                dust.className = 'cosmic-dust';
+                dust.style.left = Math.random() * 100 + '%';
+                dust.style.animationDelay = Math.random() * 15 + 's';
+                dust.style.animationDuration = (12 + Math.random() * 8) + 's';
+                container.appendChild(dust);
+            }
+        }
+
+        function createNebulas() {
+            const container = document.getElementById('nebulas');
+            const colors = ['rgba(197, 160, 89, 0.15)', 'rgba(142, 184, 229, 0.1)', 'rgba(168, 156, 200, 0.12)'];
+            
+            for (let i = 0; i < 3; i++) {
+                const nebula = document.createElement('div');
+                nebula.className = 'nebula';
+                nebula.style.width = (150 + Math.random() * 200) + 'px';
+                nebula.style.height = (150 + Math.random() * 200) + 'px';
+                nebula.style.background = colors[i];
+                nebula.style.left = (Math.random() * 80) + '%';
+                nebula.style.top = (Math.random() * 80) + '%';
+                nebula.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(nebula);
+            }
+        }
+
+        function createShootingStars() {
+            const container = document.getElementById('shootingStars');
+            for (let i = 0; i < 4; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.left = Math.random() * 50 + '%';
+                star.style.animationDelay = (Math.random() * 8 + i * 6) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // === INICIALIZAR ===
+        createStars();
+        createDust();
+        createNebulas();
+        createShootingStars();
+
+        // === EVENTO INICIO ===
+        startBtn.addEventListener('click', () => {
+            // Iniciar música
+            bgMusic.volume = 0.5; // Volumen al 50%
+            bgMusic.play().catch(e => console.log("Reproducción automática bloqueada o archivo no encontrado."));
+
+            // Iniciar animaciones
+            intro.classList.add('hidden');
+            setTimeout(() => {
+                stage.classList.add('active');
+                playScene(0);
+            }, 1200);
+        });
+
+        // === REPRODUCIR ESCENAS ===
+        function playScene(index) {
+            if (index >= scenes.length) {
+                setTimeout(() => {
+                    stage.classList.remove('active');
+                    final.classList.add('active');
+                }, 700);
+                return;
+            }
+
+            const s = scenes[index];
+            
+            lyrics.textContent = s.text;
+            lyrics.className = 'lyrics-text ' + s.color;
+            
+            void lyrics.offsetWidth;
+            
+            lyrics.classList.add('visible');
+            
+            setTimeout(() => {
+                lyrics.classList.add('fade-out');
+                lyrics.classList.remove('visible');
+            }, s.delay - 500);
+
+            setTimeout(() => {
+                lyrics.classList.remove('fade-out');
+                playScene(index + 1);
+            }, s.delay);
+        }
+    </script>
+</body>
+</html>
